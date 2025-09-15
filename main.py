@@ -1,11 +1,20 @@
-from flask import Flask
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
 #Home Page 
 @app.route("/")
 def HomePage():
-  return'<h2>This is my website</h2>'
+  return render_template("index.html",newFavouritePerson = ["Silvia","Mimi","Helen","Loren"])
+
+#Login
+@app.route("/login", methods=["GET","POST"])
+def handleForm():
+  if request.method == "POST":
+    email = request.form['email']
+    password = request.form['password']
+    return f"<h4> I stole your info hahahha! {email}, {password}</h4>"
+  return render_template("login.html")
 
 listOfProducts = ["Airpod", "Ipad", "Laptop"] #STORAGE
 
@@ -41,4 +50,5 @@ def getCategoryProducts(category):
 # def getProduct():
 #   return["Airpod", "Ipad", "Bracelet"]
 
-
+if __name__ == '__main__':
+  app.run(debug=True) 
